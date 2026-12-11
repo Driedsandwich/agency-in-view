@@ -6,8 +6,8 @@ When an English headline about harm to women or girls leaves out who acted, read
 
 ## Try it in 30 seconds
 
-1. Press **Try a fictional headline** at the top of the page. The page scrolls to **Editorial review**, where the summary gives the number of wording cues above the marked headline and suggested rewrite.
-2. Under **Fictional examples**, choose **Blame framing** and press **Load example** to open its review. Look for the separate clothing cue.
+1. Press **Try an example headline** at the top of the page. The page scrolls to **Editorial review**, where the summary gives the number of wording cues above the marked headline and suggested rewrite.
+2. Under **Examples**, choose **Blame framing** and press **Load example** to open its review. Look for the separate clothing cue.
 3. Press **Clear**, enter an anonymized English headline of up to 280 characters and press **Check headline**. Sample mode checks your wording immediately. Press **Enable local AI** to generate a rewrite and Japanese translation for your own draft on a browser with WebGPU support. The first download is about 870 MB for the model, plus files needed to run it.
 
 The page is free to use. The app never sends your draft or review off the device. Both stay in browser memory and are cleared when you press **Clear** or close or reload the tab. The privacy panel has a separate control for deleting the downloaded model. Model downloads are the only third-party connections. No account, external inference, analytics, ads or remote fonts.
@@ -18,7 +18,7 @@ The page is free to use. The app never sends your draft or review off the device
 
 - **Rules** look for English passive phrases without a stated actor and a small set of causal blame patterns. They return exact quotes, spans and rewrite guidance. For a simple headline ending in a clothing-cause phrase, they also return a provisional rewrite that can feed the model. The browser, CLI and MCP server import the same module.
 - **Local AI** runs inside a dedicated browser Worker. WebLLM loads a prebuilt model from its catalog after you enable it. The model generates a rewrite and a Japanese translation in separate passes and can flag additional framing cues. The UI accepts model evidence only when the phrase appears in the submitted headline.
-- **Sample mode** stays visible while the model is optional, loading or unavailable. Fictional examples show bundled CPU-generated replies. The draft checker continues to run locally and shows rule findings for custom inputs. The first sample load has no model download.
+- **Sample mode** stays visible while the model is optional, loading or unavailable. Examples show bundled CPU-generated replies. The draft checker continues to run locally and shows rule findings for custom inputs. The first sample load has no model download.
 
 ## Model and sample provenance
 
@@ -73,13 +73,13 @@ For an MCP client, run `npm ci`, then register a stdio server with command `node
 
 ## Limits and disclosures
 
-This project is an editorial aid. The rules cover a narrow set of English headline forms and can miss context. The model can misread a headline, alter attribution or produce a flawed translation, and a highlighted phrase can be appropriate in its full context. Verify each suggestion against the source and keep uncertainty where it belongs. This app makes no diagnosis, legal recommendation, fact verification or safety guarantee. The headlines and news clipping are fictional. Use anonymized text and omit personal and health details.
+This project is an editorial aid. The rules cover a narrow set of English headline forms and can miss context. The model can misread a headline, alter attribution or produce a flawed translation, and a highlighted phrase can be appropriate in its full context. Verify each suggestion against the source and keep uncertainty where it belongs. This app makes no diagnosis, legal recommendation, fact verification or safety guarantee. The app provides sample headlines and a sample news clipping. Use anonymized text and omit personal and health details.
 
 AI tools were used to design, implement and test the entry. Codex assisted with the code, docs and tests. OpenAI image generation produced the design studies. Qwen is used for local runtime generation and was run locally on a CPU to produce the bundled model examples.
 
 ## Submission description
 
-Agency in View helps students and campus newsrooms spot English headline wording that hides who acted or frames women and girls as responsible for harm. One click opens a fictional clipping and marks the wording at issue. Readers can compare it with an English rewrite and Japanese translation, then check their own anonymized headline. Rules run on any device and an optional browser-local model can provide more editorial cues and new suggestions. The app is free and keeps draft text on the device. The same deterministic checker is available as a local CLI and MCP tool.
+Agency in View helps students and campus newsrooms spot English headline wording that hides who acted or frames women and girls as responsible for harm. One click opens a sample clipping and marks the wording at issue. Readers can compare it with an English rewrite and Japanese translation, then check their own anonymized headline. Rules run on any device and an optional browser-local model can provide more editorial cues and new suggestions. The app is free and keeps draft text on the device. The same deterministic checker is available as a local CLI and MCP tool.
 
 See [DEMO_SCRIPT.md](DEMO_SCRIPT.md) for the English narration and capture plan and [DESIGN.md](DESIGN.md) for the design studies.
 

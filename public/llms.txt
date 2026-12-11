@@ -2,7 +2,7 @@
 
 > A free, browser-local headline editing tool for student readers and campus newsrooms. It flags possible missing actors and blame framing in English headlines about harm.
 
-- [Open the editor](./): Try a fictional headline in Sample mode, or enable the optional on-device model to generate a rewrite and Japanese translation.
+- [Open the editor](./): Try an example headline in Sample mode, or enable the optional on-device model to generate a rewrite and Japanese translation.
 - [Agent manifest](./agent.json): Input and output schemas for the local deterministic checker.
 
 Run from the source directory: node scripts/check-headline.mjs "A student was grabbed outside the school gym"

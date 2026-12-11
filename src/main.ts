@@ -175,7 +175,7 @@ function renderOutput(message?: string) {
   renderMarked(checked.headline, findings);
   renderFindings(findings);
 
-  sourceLabel.textContent = sample ? (suggestion ? 'Sample answer' : 'Fictional example') : suggestion ? 'On-device AI' : 'Wording check';
+  sourceLabel.textContent = sample ? (suggestion ? 'Sample answer' : 'Sample') : suggestion ? 'On-device AI' : 'Wording check';
   rewrite.textContent = suggestion?.rewrite ?? '—';
   translation.textContent = suggestion?.translation ?? '—';
   answerNote.textContent = pending ? 'Generating a rewrite and translation on this device…' :

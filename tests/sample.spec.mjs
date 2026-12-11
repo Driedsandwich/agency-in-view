@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'gpu', { get: () => undefined }));
 });
 
-test('desktop Sample mode opens the first fictional review, shows output and clears it', async ({ page }) => {
+test('desktop Sample mode opens the first sample review, shows output and clears it', async ({ page }) => {
   const requests = [];
   const errors = [];
   page.on('request', (request) => requests.push(request.url()));
@@ -34,7 +34,7 @@ test('desktop Sample mode opens the first fictional review, shows output and cle
   if (screenshot) await page.screenshot({ path: 'screens/01-desktop-home.png' });
 
   const started = Date.now();
-  await page.getByRole('button', { name: 'Try a fictional headline' }).click();
+  await page.getByRole('button', { name: 'Try an example headline' }).click();
   await expect(page.getByLabel('Draft headline')).toHaveValue(examples[0].headline);
   await expect(page.getByRole('heading', { name: 'Editorial review' })).toBeFocused();
   const summary = page.locator('#review-status');
@@ -42,7 +42,7 @@ test('desktop Sample mode opens the first fictional review, shows output and cle
   await expect(summary).toBeInViewport();
   await expect(page.locator('#marked-headline mark')).toHaveText('was grabbed');
   await expect(page.locator('#marked-headline mark')).toBeInViewport();
-  await expect(page.getByText(answers.omission ? 'Sample answer' : 'Fictional example', { exact: true })).toBeVisible();
+  await expect(page.getByText(answers.omission ? 'Sample answer' : 'Sample', { exact: true })).toBeVisible();
   await expect(page.locator('#rewrite')).toHaveText(answers.omission?.rewrite ?? '—');
   await expect(page.locator('#rewrite')).toBeInViewport();
   await expect(page.locator('#translation')).toHaveText(answers.omission?.translation ?? '—');
@@ -73,7 +73,7 @@ test('draft rules and sample switch work on mobile under the repository path', a
   await expect(page.getByText('A rewrite and Japanese translation for your draft require local AI.')).toBeVisible();
   await headline.fill('Volunteers met in the rehearsal room');
   await expect(page.locator('#review')).toBeHidden();
-  await page.getByRole('combobox', { name: 'Fictional examples' }).selectOption('framing');
+  await page.getByRole('combobox', { name: 'Examples' }).selectOption('framing');
   await expect(headline).toHaveValue('Volunteers met in the rehearsal room');
   await expect(page.locator('#review')).toBeHidden();
   await page.getByRole('button', { name: 'Load example' }).click();
@@ -89,7 +89,7 @@ test('draft rules and sample switch work on mobile under the repository path', a
   if (!answers.framing) await expect(page.getByText('Sample answer unavailable.')).toBeVisible();
   if (screenshot) await page.screenshot({ path: 'screens/04-mobile-review.png' });
   expect(await page.evaluate(() => document.documentElement.scrollWidth === window.innerWidth)).toBe(true);
-  await page.getByRole('combobox', { name: 'Fictional examples' }).selectOption('attribution');
+  await page.getByRole('combobox', { name: 'Examples' }).selectOption('attribution');
   await page.getByRole('button', { name: 'Load example' }).click();
   await expect(summary).toHaveText(`0 wording cues flagged. ${answers.attribution ? 'Rewrite below.' : 'See details below.'}`);
   await expect(page.locator('#marked-headline mark')).toHaveCount(0);
@@ -104,7 +104,7 @@ test('copies and downloads a local review while a reopened tab starts empty', as
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('./');
   const appURL = page.url();
-  await page.getByRole('button', { name: 'Try a fictional headline' }).click();
+  await page.getByRole('button', { name: 'Try an example headline' }).click();
   await page.getByRole('button', { name: 'Copy review' }).click();
   await expect(page.getByText('Review copied to your clipboard.')).toBeVisible();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
