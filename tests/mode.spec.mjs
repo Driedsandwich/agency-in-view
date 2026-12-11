@@ -19,13 +19,13 @@ test('a model initialization failure keeps the fictional review available', asyn
     await page.goto('./');
     await page.getByRole('button', { name: 'Enable local AI' }).click();
     await expect(page.getByText('Sample mode', { exact: true })).toBeVisible();
-    await expect(page.getByText('Loading the local model.', { exact: false })).toBeVisible();
+    await expect(page.getByText('Starting local AI. You can keep checking headlines.')).toBeVisible();
     await page.getByRole('button', { name: 'Try a fictional headline' }).click();
     await expect(page.locator('#marked-headline mark')).toHaveText('was grabbed');
     failLoad();
     await expect(page.getByRole('button', { name: 'Retry local AI' })).toBeEnabled();
     await expect(page.getByText('Sample mode', { exact: true })).toBeVisible();
-    await expect(page.getByText(hasSample ? 'CPU sample' : 'Fictional example', { exact: true })).toBeVisible();
+    await expect(page.getByText(hasSample ? 'Sample answer' : 'Fictional example', { exact: true })).toBeVisible();
   } finally {
     failLoad();
   }

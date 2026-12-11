@@ -14,9 +14,14 @@ const check = get<HTMLButtonElement>('check');
 const clear = get<HTMLButtonElement>('clear');
 const modeLabel = get('mode-label');
 const modeDetail = get('mode-detail');
+const modeAction = get('mode-action');
+const aiDetail = get('ai-detail');
+const sampleModeDetail = modeDetail.textContent;
+const enableAIDetail = aiDetail.textContent;
 const enable = get<HTMLButtonElement>('enable-ai');
 const remove = get<HTMLButtonElement>('remove-ai');
 const progress = get<HTMLProgressElement>('model-progress');
+const reviewPane = get('review-pane');
 const reviewTitle = get('review-title');
 const reviewStatus = get('review-status');
 const sourceLabel = get('result-source');
@@ -27,6 +32,9 @@ const rewrite = get('rewrite');
 const translation = get('translation');
 const marked = get('marked-headline');
 const findingsBox = get('findings');
+const copyReview = get<HTMLButtonElement>('copy-review');
+const downloadReview = get<HTMLButtonElement>('download-review');
+const copyStatus = get('copy-status');
 const storageStatus = get('storage-status');
 
 type Check = ReturnType<typeof checkHeadline>;
@@ -58,7 +66,8 @@ function updateControls() {
   clear.disabled = !input.value && !output;
   loadExample.disabled = !exampleSelect.value;
   enable.disabled = gpuUnavailable || state !== 'idle';
-  enable.hidden = state === 'ready';
+  modeAction.hidden = state === 'ready';
+  copyReview.disabled = downloadReview.disabled = !output || Boolean(output.pending);
   remove.disabled = state === 'loading' || state === 'removing' || active !== undefined;
   progress.hidden = state !== 'loading';
 }
@@ -66,16 +75,18 @@ function updateControls() {
 function updateMode() {
   modeLabel.textContent = state === 'ready' ? 'Local AI mode' : 'Sample mode';
   modeLabel.classList.toggle('live', state === 'ready');
+  modeDetail.textContent = state === 'ready'
+    ? 'Check your headline and get a rewrite and Japanese translation on this device.'
+    : sampleModeDetail;
   const messages = {
-    idle: gpuUnavailable ? 'WebGPU unavailable. Examples and wording checks are ready.' :
-      loadFailed ? 'Local AI could not start. You can retry or keep using the examples.' :
-      'Fictional answers and wording checks. Local AI downloads about 870 MB.',
-    loading: 'Loading the local model. You can keep trying examples.',
-    ready: 'Model ready. Checks and generation run on this device.',
+    idle: gpuUnavailable ? 'This browser lacks the support local AI needs (WebGPU).' :
+      loadFailed ? 'Local AI could not start. You can retry.' : enableAIDetail,
+    loading: 'Starting local AI. You can keep checking headlines.',
+    ready: '',
     removing: 'Removing the downloaded model.',
   };
-  modeDetail.textContent = messages[state];
-  enable.textContent = gpuUnavailable ? 'WebGPU unavailable' : loadFailed ? 'Retry local AI' : 'Enable local AI';
+  aiDetail.textContent = messages[state];
+  enable.textContent = gpuUnavailable ? 'Local AI unavailable' : loadFailed ? 'Retry local AI' : 'Enable local AI';
   updateControls();
 }
 
@@ -144,6 +155,8 @@ function renderOutput(message?: string) {
   emptyReview.hidden = Boolean(output);
   reviewBody.hidden = !output;
   sourceLabel.hidden = !output;
+  reviewStatus.classList.toggle('sr-only', !output);
+  copyStatus.textContent = '';
   if (!output) {
     marked.replaceChildren();
     findingsBox.replaceChildren();
@@ -162,18 +175,33 @@ function renderOutput(message?: string) {
   renderMarked(checked.headline, findings);
   renderFindings(findings);
 
-  sourceLabel.textContent = sample ? (suggestion ? 'CPU sample' : 'Fictional example') : suggestion ? 'On-device AI' : 'Rules only';
+  sourceLabel.textContent = sample ? (suggestion ? 'Sample answer' : 'Fictional example') : suggestion ? 'On-device AI' : 'Wording check';
   rewrite.textContent = suggestion?.rewrite ?? '—';
   translation.textContent = suggestion?.translation ?? '—';
   answerNote.textContent = pending ? 'Generating a rewrite and translation on this device…' :
     sample && !suggestion ? 'Sample answer unavailable.' :
     failed ? 'The local model could not produce a usable answer. You can check the draft again.' :
     suggestion ? 'Review the wording and translation against the source.' :
-    'Enable local AI to generate a rewrite and translation for your draft.';
+    'A rewrite and Japanese translation for your draft require local AI.';
   answerNote.hidden = false;
-  reviewStatus.textContent = pending ? 'Wording check complete. Generating suggestions.' :
-    `Review updated. ${findings.length} wording ${findings.length === 1 ? 'cue' : 'cues'} flagged.${suggestion ? ' Rewrite and Japanese translation available.' : ''}`;
+  const count = `${findings.length} wording ${findings.length === 1 ? 'cue' : 'cues'} flagged.`;
+  const next = pending ? 'Preparing suggestions…' : suggestion ? 'Rewrite below.' : 'See details below.';
+  reviewStatus.textContent = `${count} ${next}`;
   updateControls();
+}
+
+function reviewText({ check: checked, suggestion }: Output) {
+  const findings = combineFindings(checked, suggestion);
+  const notes = findings.map((finding) =>
+    `- ${kinds[finding.kind].label} (${finding.source}): “${finding.quote}”\n  ${finding.guidance}`);
+  const sections = [
+    `Checked headline\n${checked.headline}`,
+    `Wording findings\n${notes.join('\n') || 'No wording cues flagged.'}`,
+  ];
+  if (suggestion) {
+    sections.push(`Suggested rewrite\n${suggestion.rewrite}`, `Japanese translation\n${suggestion.translation}`);
+  }
+  return `${sections.join('\n\n')}\n`;
 }
 
 function post(request: ModelRequest) {
@@ -190,8 +218,7 @@ function clearOutput(message?: string) {
 function revealReview() {
   reviewTitle.focus({ preventScroll: true });
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const target = matchMedia('(max-width: 720px)').matches ? reviewTitle : get('editor');
-  target.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'instant' : 'smooth' });
+  reviewPane.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'instant' : 'smooth' });
 }
 
 function openExample(example: typeof examples[number]) {
@@ -337,6 +364,30 @@ clear.addEventListener('click', () => {
   exampleSelect.value = '';
   clearOutput('Draft and editorial review cleared.');
   input.focus({ preventScroll: true });
+});
+
+copyReview.addEventListener('click', async () => {
+  const current = output;
+  if (!current || current.pending) return;
+  copyStatus.textContent = '';
+  try {
+    await navigator.clipboard.writeText(reviewText(current));
+    if (output === current) copyStatus.textContent = 'Review copied to your clipboard.';
+  } catch {
+    if (output === current) copyStatus.textContent = 'Could not copy the review. You can download it instead.';
+  }
+});
+
+downloadReview.addEventListener('click', () => {
+  if (!output || output.pending) return;
+  const url = URL.createObjectURL(new Blob([reviewText(output)], { type: 'text/plain;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'agency-in-view-review.txt';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
 updateMode();

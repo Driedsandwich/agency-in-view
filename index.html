@@ -51,14 +51,14 @@
         <div class="editor-heading">
           <div>
             <h2 id="editor-title">Headline editor</h2>
-            <p>Use a fictional example or paste an anonymized English headline.</p>
+            <p>Choose a fictional example and press <strong>Load example</strong>, or paste an anonymized English headline.</p>
           </div>
           <div class="example-picker" aria-label="Fictional example picker">
             <label for="example-select">Fictional examples</label>
             <select id="example-select">
               <option value="">Choose an example</option>
             </select>
-            <button id="load-example" class="button secondary small" type="button" disabled>Load</button>
+            <button id="load-example" class="button secondary small" type="button" disabled>Load example</button>
           </div>
         </div>
 
@@ -66,9 +66,15 @@
           <div class="mode-bar">
             <div class="mode-info" role="status" aria-live="polite">
               <span id="mode-label" class="mode-label">Sample mode</span>
-              <span id="mode-detail">Fictional answers and wording checks. Local AI downloads about 870 MB.</span>
+              <span id="mode-detail">Check your own English headline now. Fictional examples include a rewrite and Japanese translation.</span>
             </div>
-            <button class="button mode-button small" id="enable-ai" type="button">Enable local AI</button>
+            <div class="mode-action" id="mode-action">
+              <button class="button mode-button small" id="enable-ai" type="button" aria-describedby="ai-detail ai-download">Enable local AI</button>
+              <div class="mode-notes">
+                <p id="ai-detail" role="status">Get a rewrite and Japanese translation for your draft. Requires WebGPU.</p>
+                <p id="ai-download">First download is about 870 MB for the model, plus files to run it.</p>
+              </div>
+            </div>
             <progress id="model-progress" aria-label="Model download progress" max="100" hidden></progress>
           </div>
 
@@ -78,24 +84,25 @@
                 <span class="pane-icon draft-icon" aria-hidden="true"></span>
                 <h3><label for="headline">Draft headline</label></h3>
               </div>
-              <textarea id="headline" name="headline" maxlength="280" autocomplete="off" spellcheck="false" aria-describedby="draft-help" placeholder="Paste or type a headline…" rows="4"></textarea>
+              <textarea id="headline" name="headline" maxlength="280" autocomplete="off" spellcheck="false" aria-describedby="draft-help draft-privacy" placeholder="Paste or type a headline…" rows="4"></textarea>
               <div class="draft-meta">
                 <span id="draft-help">English · One headline</span>
                 <span id="character-count" aria-hidden="true">0 / 280</span>
               </div>
+              <p class="control-note draft-privacy" id="draft-privacy">The app never sends your draft. Closing or reloading this tab clears it.</p>
               <div class="draft-actions">
                 <button class="button primary" id="check" type="submit" disabled>Check headline <span aria-hidden="true">→</span></button>
                 <button class="button secondary" id="clear" type="button" disabled>Clear</button>
               </div>
             </form>
 
-            <section class="pane review-pane" aria-labelledby="review-title">
+            <section class="pane review-pane" id="review-pane" aria-labelledby="review-title">
               <div class="pane-title review-title">
                 <span class="pane-icon" aria-hidden="true">≡</span>
                 <h3 id="review-title" tabindex="-1">Editorial review</h3>
                 <span id="result-source" class="source" hidden></span>
               </div>
-              <p id="review-status" class="sr-only" role="status" aria-live="polite"></p>
+              <p id="review-status" class="review-summary sr-only" role="status" aria-live="polite"></p>
               <div id="empty-review">
                 <p>Try an example or check a draft to see which words may hide who acted or shift blame.</p>
               </div>
@@ -114,6 +121,18 @@
                   </div>
                 </div>
                 <p id="answer-note" class="answer-note" hidden></p>
+                <div class="review-actions">
+                  <p class="control-note" id="review-contents">Both include the checked headline, findings and any rewrite and translation.</p>
+                  <div>
+                    <button class="button secondary small" id="copy-review" type="button" aria-describedby="copy-help review-contents">Copy review</button>
+                    <p class="control-note" id="copy-help">Copies to your clipboard.</p>
+                  </div>
+                  <div>
+                    <button class="button secondary small" id="download-review" type="button" aria-describedby="download-help review-contents">Download review</button>
+                    <p class="control-note" id="download-help">Saves a text file on this device.</p>
+                  </div>
+                  <p class="control-note" id="copy-status" role="status"></p>
+                </div>
               </div>
             </section>
           </div>
@@ -133,7 +152,7 @@
           </details>
           <details>
             <summary>Privacy and model storage</summary>
-            <p>Drafts stay in memory and Clear removes them. Enabling local AI downloads about 870 MB of model files plus its runtime over the network. The model runs inside this browser using WebGPU and can be removed from this device.</p>
+            <p>Drafts and reviews stay on this device. Pressing Clear, closing this tab or reloading it clears both. Your device manages clipboard copies and downloaded review files separately. Enabling local AI downloads about 870 MB of model files plus its runtime over the network. The model runs inside this browser using WebGPU and can be removed from this device.</p>
             <button class="button secondary small" id="remove-ai" type="button">Remove downloaded model</button>
             <p id="storage-status" class="storage-status" role="status"></p>
           </details>
