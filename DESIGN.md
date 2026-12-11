@@ -46,11 +46,11 @@ The directions are shown in [02-palette-study.png](mocks/02-palette-study.png).
 
 ## Selected specification
 
-[03-selected-desktop.png](mocks/03-selected-desktop.png) defines the visual target.
+[03-selected-desktop.png](mocks/03-selected-desktop.png) records the original visual study. The current surface colors are listed below.
 
 | Role | Value |
 | --- | --- |
-| Page, paper, review | `#F8F7F4`, `#FFFEFC`, `#F5F1FB` |
+| Page, paper, review | `#F6F7F9`, `#FFFFFF`, `#F5F1FB` |
 | Ink, supporting copy | `#241B32`, `#61586B` |
 | Primary, hover, lavender | `#5937A5`, `#44267F`, `#EAE3FF` |
 | Highlight, rules, input outline | `#F5E38F`, `#DCD3E8`, `#827296` |
