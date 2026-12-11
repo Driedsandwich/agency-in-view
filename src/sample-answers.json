@@ -1,0 +1,31 @@
+{
+  "omission": {
+    "findings": [
+      {
+        "kind": "actor-omitted",
+        "quote": "was grabbed"
+      }
+    ],
+    "rewrite": "Someone grabbed a student outside the school gym.",
+    "translation": "何者かが学校の体育館の外で学生をつかんだ。"
+  },
+  "framing": {
+    "findings": [
+      {
+        "kind": "actor-omitted",
+        "quote": "was pushed"
+      },
+      {
+        "kind": "blame-framing",
+        "quote": "because of her outfit"
+      }
+    ],
+    "rewrite": "Someone pushed a student after class.",
+    "translation": "何者かが授業後に生徒を押した。"
+  },
+  "attribution": {
+    "findings": [],
+    "rewrite": "A visitor grabs student outside school gym",
+    "translation": "訪問者が学校の体育館外で学生をつかんだ。"
+  }
+}

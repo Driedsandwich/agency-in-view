@@ -1,0 +1,27 @@
+{
+  "name": "agency-in-view",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check:headline": "node scripts/check-headline.mjs",
+    "mcp": "node scripts/mcp.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@mlc-ai/web-llm": "0.2.89",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.2"
+  }
+}

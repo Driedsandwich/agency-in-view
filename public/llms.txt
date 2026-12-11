@@ -1,0 +1,11 @@
+# Agency in View
+
+> A free, browser-local headline editing tool for student readers and campus newsrooms. It flags possible missing actors and blame framing in English headlines about harm.
+
+- [Open the editor](./): Try a fictional headline in Sample mode, or enable the optional on-device model to generate a rewrite and Japanese translation.
+- [Agent manifest](./agent.json): Input and output schemas for the local deterministic checker.
+
+Run from the source directory: node scripts/check-headline.mjs "A student was grabbed outside the school gym"
+Or install dependencies and run the MCP server: npm ci && node scripts/mcp.mjs
+MCP tool: check_headline. Provide an English headline of up to 280 UTF-16 code units.
+Results: trimmed headline, flagged spans, rewrite guidance and a provisional rewrite for a narrow rule pattern when available. Offsets are zero-based, end-exclusive UTF-16 code units. Generated rewrites and translations are available in the browser. The website has no remote inference endpoint.
