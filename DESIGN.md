@@ -63,4 +63,4 @@ The image studies are visual development artifacts. The layouts contain fictiona
 
 ## Implementation comparison
 
-See the numbered review and actual captures in [REPORT.md](REPORT.md).
+See the actual captures in [screens/](screens/).

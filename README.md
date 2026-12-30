@@ -6,7 +6,7 @@ When an English headline about harm to women or girls leaves out who acted, read
 
 ## Try it in 30 seconds
 
-1. Press **Try an example headline** at the top of the page. The page scrolls to **Editorial review**, where the summary gives the number of wording cues above the marked headline and suggested rewrite.
+1. Open [Agency in View](https://driedsandwich.github.io/agency-in-view/) and press **Try an example headline** at the top of the page. The page scrolls to **Editorial review**, where the summary gives the number of wording cues above the marked headline and suggested rewrite.
 2. Under **Examples**, choose **Blame framing** and press **Load example** to open its review. Look for the separate clothing cue.
 3. Press **Clear**, enter an anonymized English headline of up to 280 characters and press **Check headline**. Sample mode checks your wording immediately. Press **Enable local AI** to generate a rewrite and Japanese translation for your own draft on a browser with WebGPU support. The first download is about 870 MB for the model, plus files needed to run it.
 
