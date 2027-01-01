@@ -135,3 +135,16 @@ test('copies and downloads a local review while a reopened tab starts empty', as
   await expect(reopened.getByLabel('Draft headline')).toHaveValue('');
   await expect(reopened.locator('#review')).toBeHidden();
 });
+
+test('the home link returns to the top without clearing the draft and review', async ({ page }) => {
+  await page.goto('./');
+  const headline = 'A reporter was threatened outside the hall';
+  await page.getByLabel('Draft headline').fill(headline);
+  await page.getByRole('button', { name: 'Check headline' }).click();
+  await page.getByRole('link', { name: 'How it works' }).click();
+  await page.getByRole('link', { name: 'Agency in View home' }).click();
+
+  await expect(page.getByRole('heading', { name: 'Who does the headline put in focus?' })).toBeInViewport();
+  await expect(page.getByLabel('Draft headline')).toHaveValue(headline);
+  await expect(page.locator('#marked-headline mark')).toHaveText('was threatened');
+});
